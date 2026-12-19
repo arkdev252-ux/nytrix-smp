@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nytrix SMP – Vote & Shop</title>
+<meta name="claude:search" content="Website for the Nytrix SMP Minecraft server. Players can vote for the server to earn keys and rewards, and browse the rank and crate shop. Buying redirects to the server’s Discord. Dark game-style landing page with cards, tabs and a vote tracker.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#0b0f17;--panel:#141b27;--line:#243044;--text:#e8eef7;--mute:#93a1b8;--accent:#62e4fe;--accent2:#5865f2;--gold:#ffdb29;--orange:#ff9029;--red:#ff2969;--green:#5ae36c}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;height:100%}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f6fb;--panel:#fff;--line:#d9e1ee;--text:#101828;--mute:#566176;--accent:#0b8fb0}}
+:root[data-theme="light"]{--bg:#f3f6fb;--panel:#fff;--line:#d9e1ee;--text:#101828;--mute:#566176;--accent:#0b8fb0}
+:root[data-theme="dark"]{--bg:#0b0f17;--panel:#141b27;--line:#243044;--text:#e8eef7;--mute:#93a1b8;--accent:#62e4fe}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-weight:800;letter-spacing:.04em}.logo b{color:var(--accent)}
+nav .links{display:flex;gap:6px}
+nav .links a{padding:8px 14px;border-radius:10px;color:var(--mute);font-weight:600}
+nav .links a:hover{color:var(--text);background:var(--panel)}
+.hero{text-align:center;padding:72px 0 56px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);max-width:520px;margin:0 auto 28px;font-size:1.1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:700;border:1px solid var(--line);background:var(--panel);cursor:pointer;color:var(--text);font-size:1rem}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+section{padding:48px 0}
+h2{font-size:1.9rem;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 26px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.card h3{margin:0 0 4px;font-size:1.3rem}
+.tag{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.price{font-size:2rem;font-weight:800;margin:10px 0 0;letter-spacing:-.01em}.price small{font-size:.9rem;color:var(--mute);font-weight:600}
+.card ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:7px;flex:1}
+.card li{padding-left:22px;position:relative;color:var(--mute)}
+.card li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.card li b{color:var(--text)}
+.rank{border-top:4px solid var(--c)}
+.rank h3{color:var(--c)}
+.rank.feat{box-shadow:0 0 0 1px var(--c) inset}
+.tabs{display:inline-flex;gap:4px;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:12px;margin-bottom:22px}
+.tabs button{border:0;background:none;color:var(--mute);padding:9px 18px;border-radius:9px;font-weight:700;cursor:pointer;font-size:.95rem}
+.tabs button[aria-selected="true"]{background:var(--accent2);color:#fff}
+.vote-box{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.vote-box input{flex:1;min-width:200px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:1rem}
+.step{display:flex;gap:14px;align-items:center}
+.step .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent2);color:#fff;display:grid;place-items:center;font-weight:800}
+.vote-item{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-direction:row;padding:20px 24px}
+.vote-item .btn{flex:none;white-space:nowrap;text-align:center;min-width:120px}
+#sites{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.reward{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pill{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);padding:4px 10px;border-radius:99px;font-size:.85rem;font-weight:700}
+.note{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:16px 18px;color:var(--mute);margin-top:22px}
+.note b{color:var(--text)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl th{color:var(--mute);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+.scroll{overflow-x:auto}
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--mute);font-size:.92rem}
+.hide{display:none}
+@media(max-width:560px){nav .links a{padding:8px 9px;font-size:.92rem}.vote-item{flex-direction:column;align-items:stretch}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#top">NYTRIX <b>SMP</b></a>
+<div class="links"><a href="#vote">Vote</a><a href="#shop">Shop</a><a href="#tiers">Free ranks</a></div>
+</nav></div></header>
+
+<main id="top" class="wrap">
+<div class="hero">
+<h1>Welcome to <span>Nytrix SMP</span></h1>
+<p>Vote daily for free keys and rewards, or grab a rank to play your way.</p>
+<div class="row">
+<a class="btn primary" href="#shop">Browse shop</a>
+<a class="btn" href="#vote">Vote now</a>
+</div>
+</div>
+
+<section id="vote">
+<h2>Vote for rewards</h2>
+<p class="sub">Vote on every site once a day. Rewards arrive in-game the next time you’re online.</p>
+<div class="vote-box">
+<input id="ign" placeholder="Your Minecraft username" maxlength="16" autocomplete="off" spellcheck="false">
+<button class="btn" id="saveIgn">Save name</button>
+</div>
+<div class="grid" id="steps">
+<div class="card step"><div class="n">1</div><div>Enter your exact in-game name above.</div></div>
+<div class="card step"><div class="n">2</div><div>Vote on each site below.</div></div>
+<div class="card step"><div class="n">3</div><div>Log in and claim your keys.</div></div>
+</div>
+<div class="grid" id="sites" style="margin-top:16px"></div>
+<div class="note"><b>Tip:</b> use the same username you play with. Voting resets every 24 hours.</div>
+</section>
+
+<section id="shop">
+<h2>Shop</h2>
+<p class="sub">All purchases are handled on our Discord. Click <b>Buy</b>, join the server and open a ticket.</p>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="ranks">Ranks</button>
+<button role="tab" aria-selected="false" data-tab="keys">Keys</button>
+</div>
+
+<div id="tab-ranks" class="grid">
+<div class="card rank" style="--c:var(--gold)">
+<span class="tag">Rank</span><h3>Nytrix</h3>
+<div class="price">₱50 <small>PHP · one-time</small></div>
+<ul>
+<li><b>/nick</b> with colors, <b>/hat</b>, <b>/craft</b>, <b>/ec</b></li>
+<li>Colored chat and <b>/back</b> after death</li>
+<li><b>5</b> homes, <b>4</b> player warps</li>
+<li><b>+1,000</b> claim blocks</li>
+<li>Nytrix kit every 15 days</li>
+</ul>
+<a class="btn primary buy" data-item="Nytrix rank" href="#">Buy on Discord</a>
+</div>
+<div class="card rank feat" style="--c:var(--orange)">
+<span class="tag">Most popular</span><h3>Nytrix Plus</h3>
+<div class="price">₱100 <small>PHP · one-time</small></div>
+<ul>
+<li>Everything in <b>Nytrix</b></li>
+<li><b>/feed</b>, <b>/heal</b>, <b>/anvil</b>, <b>/repair</b></li>
+<li><b>/ptime</b> and <b>/pweather</b></li>
+<li><b>7</b> homes, <b>6</b> player warps</li>
+<li><b>+2,000</b> claim blocks</li>
+</ul>
+<a class="btn primary buy" data-item="Nytrix Plus rank" href="#">Buy on Discord</a>
+</div>
+<div class="card rank" style="--c:var(--red)">
+<span class="tag">Top rank</span><h3>Nytrix Apex</h3>
+<div class="price">₱150 <small>PHP · one-time</small></div>
+<ul>
+<li>Everything in <b>Nytrix Plus</b></li>
+<li><b>/fly</b>, <b>/speed</b>, <b>/repair all</b></li>
+<li>No command cooldowns or teleport delay</li>
+<li>Gradient chat colors</li>
+<li><b>10</b> homes, <b>+3,000</b> claim blocks</li>
+</ul>
+<a class="btn primary buy" data-item="Nytrix Apex rank" href="#">Buy on Discord</a>
+</div>
+</div>
+
+<div id="tab-keys" class="grid hide">
+<div class="card"><span class="tag">Crate key</span><h3>Nytrix Crate</h3>
+<div class="price">₱70 <small>PHP · per key</small></div>
+<ul><li>Rewards themed for <b>Nytrix</b> players</li><li>Open at spawn</li></ul>
+<a class="btn primary buy" data-item="Nytrix crate key" href="#">Buy on Discord</a></div>
+<div class="card"><span class="tag">Crate key</span><h3>Nytrix Plus Crate</h3>
+<div class="price">₱140 <small>PHP · per key</small></div>
+<ul><li>Better loot, rarer drops</li><li>Open at spawn</li></ul>
+<a class="btn primary buy" data-item="Nytrix Plus crate key" href="#">Buy on Discord</a></div>
+<div class="card"><span class="tag">Crate key</span><h3>Nytrix Apex Crate</h3>
+<div class="price">₱210 <small>PHP · per key</small></div>
+<ul><li>Best loot on the server</li><li>Open at spawn</li></ul>
+<a class="btn primary buy" data-item="Nytrix Apex crate key" href="#">Buy on Discord</a></div>
+</div>
+
+<div class="note"><b>How buying works:</b> prices are in Philippine pesos (PHP). Click Buy, join the Discord, open a ticket with your Minecraft username and the item you want. Your rank or keys are delivered after payment.</div>
+</section>
+
+<section id="tiers">
+<h2>Free ranks</h2>
+<p class="sub">Earn points by standing in the AFK room (1 point per minute) and spend them with <b>/tiers</b> in-game.</p>
+<div class="card scroll">
+<table class="tbl">
+<thead><tr><th>Tier</th><th>Points</th><th>Homes</th><th>Claim blocks</th><th>Money</th></tr></thead>
+<tbody>
+<tr><td>Wanderer</td><td>300</td><td>4</td><td>+250</td><td>$5,000</td></tr>
+<tr><td>Explorer</td><td>900</td><td>5</td><td>+500</td><td>$15,000</td></tr>
+<tr><td>Adventurer</td><td>2,000</td><td>6</td><td>+750</td><td>$40,000</td></tr>
+<tr><td>Veteran</td><td>4,000</td><td>7</td><td>+1,000</td><td>$100,000</td></tr>
+<tr><td>Champion</td><td>7,000</td><td>8</td><td>+1,500</td><td>$250,000</td></tr>
+<tr><td>Legend</td><td>12,000</td><td>9</td><td>+2,500</td><td>$500,000</td></tr>
+</tbody></table>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">© Nytrix SMP · Not affiliated with Mojang or Microsoft · <a href="" class="discord" style="color:var(--accent)">Join our Discord</a></div></footer>
+
+<script>
+// ----- EDIT HERE -----
+var DISCORD = "https://discord.gg/43mFEaZ2";
+var VOTE_SITES = [
+  // Paste your real voting links in "url". Empty url = button is disabled.
+  {name:"Vote Site 1", url:"", reward:["1 Vote Key","$2,500"]},
+  {name:"Vote Site 2", url:"", reward:["1 Vote Key","$2,500"]},
+  {name:"Vote Site 3", url:"", reward:["1 Vote Key","$2,500"]}
+];
+// ---------------------
+(function(){
+  document.querySelectorAll(".buy,.discord").forEach(function(a){
+    a.href = DISCORD; a.target = "_blank"; a.rel = "noopener noreferrer";
+  });
+  var sites = document.getElementById("sites");
+  VOTE_SITES.forEach(function(s,i){
+    var c = document.createElement("div"); c.className = "card vote-item";
+    var left = document.createElement("div");
+    var h = document.createElement("h3"); h.textContent = s.name; left.appendChild(h);
+    var r = document.createElement("div"); r.className = "reward";
+    s.reward.forEach(function(t){var p=document.createElement("span");p.className="pill";p.textContent=t;r.appendChild(p)});
+    left.appendChild(r); c.appendChild(left);
+    var b = document.createElement("a"); b.className = "btn primary"; b.textContent = s.url ? "Vote" : "Coming soon";
+    if(s.url){b.href=s.url;b.target="_blank";b.rel="noopener noreferrer"}else{b.setAttribute("aria-disabled","true")}
+    c.appendChild(b); sites.appendChild(c);
+  });
+  var ign = document.getElementById("ign");
+  try{var saved = localStorage.getItem("nytrix_ign"); if(saved) ign.value = saved;}catch(e){}
+  document.getElementById("saveIgn").addEventListener("click", function(){
+    var v = ign.value.trim();
+    if(!/^[A-Za-z0-9_.]{3,16}$/.test(v)){ign.focus();this.textContent="Invalid name";var t=this;setTimeout(function(){t.textContent="Save name"},1500);return}
+    try{localStorage.setItem("nytrix_ign", v)}catch(e){}
+    this.textContent = "Saved ✓"; var b=this; setTimeout(function(){b.textContent="Save name"},1500);
+  });
+  var tabs = document.querySelectorAll(".tabs button");
+  tabs.forEach(function(t){t.addEventListener("click",function(){
+    tabs.forEach(function(x){x.setAttribute("aria-selected", x===t ? "true":"false")});
+    document.getElementById("tab-ranks").classList.toggle("hide", t.dataset.tab!=="ranks");
+    document.getElementById("tab-keys").classList.toggle("hide", t.dataset.tab!=="keys");
+  })});
+})();
+</script>
+</body>
+</html>
